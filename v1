@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universal Control</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #09090e;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.panel {
+    width: 420px;
+    background: #111119;
+    border: 1px solid #292938;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px #0009;
+}
+
+.header {
+    padding: 20px;
+    background: #171722;
+    border-bottom: 1px solid #292938;
+}
+
+.header h2 {
+    font-size: 21px;
+}
+
+.header p {
+    color: #85859b;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.tabs {
+    display: flex;
+    background: #15151f;
+}
+
+.tab {
+    flex: 1;
+    padding: 13px;
+    background: none;
+    border: none;
+    color: #88889c;
+    cursor: pointer;
+}
+
+.tab.active {
+    color: #a78bfa;
+    border-bottom: 2px solid #a78bfa;
+}
+
+.content {
+    padding: 20px;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.setting {
+    background: #191923;
+    border: 1px solid #292938;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.setting-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.setting-header span {
+    font-size: 14px;
+}
+
+.value {
+    color: #a78bfa;
+    font-size: 13px;
+}
+
+input[type="range"] {
+    width: 100%;
+    margin-top: 15px;
+    accent-color: #a78bfa;
+}
+
+.toggle {
+    width: 42px;
+    height: 23px;
+    background: #353544;
+    border-radius: 20px;
+    position: relative;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.toggle::after {
+    content: "";
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    background: white;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    transition: .2s;
+}
+
+.toggle.on {
+    background: #8b5cf6;
+}
+
+.toggle.on::after {
+    left: 22px;
+}
+
+.status {
+    text-align: center;
+    padding: 12px;
+    color: #77778c;
+    font-size: 11px;
+    border-top: 1px solid #292938;
+}
+
+button {
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+
+    <div class="header">
+        <h2>Universal Control</h2>
+        <p>Roblox Control Interface</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" data-tab="movement">Movement</button>
+        <button class="tab" data-tab="player">Player</button>
+        <button class="tab" data-tab="visuals">Visuals</button>
+    </div>
+
+    <div class="content">
+
+        <div class="section active" id="movement">
+
+            <div class="setting">
+                <div class="setting-header">
+                    <span>WalkSpeed</span>
+                    <span class="value" id="speedValue">16</span>
+                </div>
+                <input type="range" min="0" max="200"
+                    value="16" id="speed">
+            </div>
+
+            <div class="setting">
+                <div class="setting-header">
+                    <span>JumpPower</span>
+                    <span class="value" id="jumpValue">50</span>
+                </div>
+                <input type="range" min="0" max="200"
+                    value="50" id="jump">
+            </div>
+
+            <div class="setting">
+                <div class="setting-header">
+                    <span>Fly</span>
+                    <div class="toggle" data-feature="fly"></div>
+                </div>
+            </div>
+
+            <div class="setting">
+                <div class="setting-header">
+                    <span>Infinite Jump</span>
+                    <div class="toggle" data-feature="infiniteJump"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="section" id="player">
+
+            <div class="setting">
+                <div class="setting-header">
+                    <span>Noclip</span>
+                    <div class="toggle" data-feature="noclip"></div>
+                </div>
+            </div>
+
+            <div class="setting">
+                <div class="setting-header">
+                    <span>Auto Reset</span>
+                    <div class="toggle" data-feature="autoReset"></div>
+                </div>
+            </div>
+
+            <div class="setting">
+                <div class="setting-header">
+                    <span>Custom Gravity</span>
+                    <span class="value" id="gravityValue">196</span>
+                </div>
+                <input type="range" min="0" max="500"
+                    value="196" id="gravity">
+            </div>
+
+        </div>
+
+        <div class="section" id="visuals">
+
+            <div class="setting">
+                <div class="setting-header">
+                    <span>Player ESP</span>
+                    <div class="toggle" data-feature="esp"></div>
+                </div>
+            </div>
+
+            <div class="setting">
+                <div class="setting-header">
+                    <span>Show Names</span>
+                    <div class="toggle" data-feature="names"></div>
+                </div>
+            </div>
+
+            <div class="setting">
+                <div class="setting-header">
+                    <span>Show Distance</span>
+                    <div class="toggle" data-feature="distance"></div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="status" id="status">
+        INTERFACE READY
+    </div>
+
+</div>
+
+<script>
+const settings = {
+    fly: false,
+    infiniteJump: false,
+    noclip: false,
+    autoReset: false,
+    esp: false,
+    names: false,
+    distance: false,
+    speed: 16,
+    jump: 50,
+    gravity: 196
+};
+
+// Tab switching
+document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t =>
+            t.classList.remove("active")
+        );
+
+        document.querySelectorAll(".section").forEach(s =>
+            s.classList.remove("active")
+        );
+
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.tab)
+            .classList.add("active");
+    });
+});
+
+// Toggle handling
+document.querySelectorAll(".toggle").forEach(toggle => {
+    toggle.addEventListener("click", () => {
+        const feature = toggle.dataset.feature;
+
+        settings[feature] = !settings[feature];
+
+        toggle.classList.toggle("on", settings[feature]);
+
+        updateStatus(feature + ": " +
+            (settings[feature] ? "ENABLED" : "DISABLED"));
+    });
+});
+
+// Slider handling
+function bindSlider(id, output, key) {
+    const slider = document.getElementById(id);
+
+    slider.addEventListener("input", () => {
+        settings[key] = Number(slider.value);
+
+        document.getElementById(output).textContent =
+            slider.value;
+
+        updateStatus(key + " updated: " + slider.value);
+    });
+}
+
+bindSlider("speed", "speedValue", "speed");
+bindSlider("jump", "jumpValue", "jump");
+bindSlider("gravity", "gravityValue", "gravity");
+
+function updateStatus(message) {
+    document.getElementById("status").textContent =
+        message.toUpperCase();
+}
+</script>
+
+</body>
+</html>
